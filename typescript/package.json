@@ -1,0 +1,36 @@
+{
+    "name": "@speridlabs/sdk",
+    "version": "0.1.0",
+    "description": "Sperid server SDK for Node.js",
+    "homepage": "https://speridlabs.com/docs/sdk/typescript",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/speridlabs/sdk.git",
+        "directory": "typescript"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "type": "module",
+    "engines": {
+        "node": ">=24"
+    },
+    "files": [
+        "dist"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "types": "./dist/index.d.ts",
+    "scripts": {
+        "build": "tsc -p tsconfig.json",
+        "prepack": "npm run build"
+    },
+    "devDependencies": {
+        "@types/node": "24.19.5",
+        "typescript": "5.9.3"
+    }
+}

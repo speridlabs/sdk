@@ -1,0 +1,86 @@
+# Customer contract SHA-256: 1abc217f5db74062b40d912b5b7dbf335dc9b3828b01a2b710f821ffcc472826
+from typing import Final, Literal, NotRequired, TypedDict
+
+BASE_URL: Final = 'https://api.speridlabs.com'
+
+Operation = Literal[
+    'listMorfis',
+    'createMorfi',
+    'getMorfi',
+    'deleteMorfi',
+    'cancelExecution',
+    'setVisibility',
+    'accessResource',
+    'confirmUpload',
+    'initMultipartUpload',
+    'abortMultipartUpload',
+    'completeMultipartUpload',
+    'getMultipartPartUrls',
+    'requestPresignedUpload',
+    'deleteResource',
+    'listWorkflows',
+    'computeCost',
+]
+
+OPERATIONS: Final[dict[Operation, tuple[str, str]]] = {
+    'listMorfis': ('GET', '/morfis/'),
+    'createMorfi': ('POST', '/morfis/'),
+    'getMorfi': ('GET', '/morfis/{id}'),
+    'deleteMorfi': ('DELETE', '/morfis/{id}'),
+    'cancelExecution': ('POST', '/morfis/{id}/cancel'),
+    'setVisibility': ('PATCH', '/morfis/{id}/visibility'),
+    'accessResource': ('GET', '/resources/access/{id}'),
+    'confirmUpload': ('POST', '/resources/confirm'),
+    'initMultipartUpload': ('POST', '/resources/multipart'),
+    'abortMultipartUpload': ('POST', '/resources/multipart/{resourceId}/abort'),
+    'completeMultipartUpload': ('POST', '/resources/multipart/{resourceId}/complete'),
+    'getMultipartPartUrls': ('POST', '/resources/multipart/{resourceId}/parts'),
+    'requestPresignedUpload': ('POST', '/resources/presign'),
+    'deleteResource': ('DELETE', '/resources/{resourceId}'),
+    'listWorkflows': ('GET', '/workflows/'),
+    'computeCost': ('POST', '/workflows/cost'),
+}
+
+Iris360Inputs1 = TypedDict('Iris360Inputs1', {
+    'photos': list[str],
+    'panorama': NotRequired[list[str]],
+    'prompt': NotRequired[str],
+})
+
+Iris360Inputs2 = TypedDict('Iris360Inputs2', {
+    'photos': NotRequired[list[str]],
+    'panorama': list[str],
+    'prompt': NotRequired[str],
+})
+
+Iris360Inputs3 = TypedDict('Iris360Inputs3', {
+    'photos': NotRequired[list[str]],
+    'panorama': NotRequired[list[str]],
+    'prompt': str,
+})
+
+Iris360Inputs = Iris360Inputs1 | Iris360Inputs2 | Iris360Inputs3
+
+Iris360Params = TypedDict('Iris360Params', {
+    'preset': NotRequired[Literal['Pro', 'Dev', 'Fast']],
+    'model': NotRequired[Literal['pro', 'dev', 'fast']],
+    'width': NotRequired[Literal[2048, 3200, 4096, 8192]],
+})
+
+Iris360Output = Literal['panorama.jpg', 'preview.jpg']
+
+Iris360Outputs = TypedDict('Iris360Outputs', {
+    'panorama.jpg': str,
+    'preview.jpg': str,
+})
+
+Iris360Request = TypedDict('Iris360Request', {
+    'workflowKey': Literal['iris360'],
+    'inputs': Iris360Inputs,
+    'params': NotRequired[Iris360Params],
+    'title': NotRequired[str],
+})
+
+RunRequest = Iris360Request
+
+PublicModelKey = Literal['iris360']

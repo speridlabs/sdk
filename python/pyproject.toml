@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speridlabs-sdk"
+version = "0.1.0"
+description = "Sperid server SDK for Python"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Documentation = "https://speridlabs.com/docs/sdk/python"
+Source = "https://github.com/speridlabs/sdk"
+
+[tool.setuptools]
+packages = ["speridlabs.sdk"]
+
+[tool.setuptools.package-data]
+"speridlabs.sdk" = ["py.typed"]

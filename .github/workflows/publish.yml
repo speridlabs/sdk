@@ -1,0 +1,90 @@
+name: Publish Sperid SDKs
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact version in both package manifests (for example 0.1.0)
+        type: string
+        required: true
+      registry:
+        description: Choose a single registry only to resume a partial release
+        type: choice
+        options: [both, npm, pypi]
+        default: both
+
+permissions:
+  contents: read
+
+concurrency: sdk-release
+
+jobs:
+  packages:
+    if: github.repository == 'speridlabs/sdk' && github.ref == 'refs/heads/main' && vars.REGISTRY_RELEASES_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.12.23"
+          enable-cache: false
+      - name: Check release coordinates
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jq -e --arg version "$VERSION" '.name == "@speridlabs/sdk" and .version == $version' typescript/package.json
+          python - <<'PY'
+          import os, pathlib, tomllib
+          project = tomllib.loads(pathlib.Path('python/pyproject.toml').read_text())['project']
+          if (project['name'], project['version']) != ('speridlabs-sdk', os.environ['VERSION']):
+              raise SystemExit('Unexpected Python package or version')
+          PY
+      - run: npm ci --prefix typescript --ignore-scripts
+      - run: uvx basedpyright@1.39.3 -p pyrightconfig.json
+      - run: sh test.sh "$RUNNER_TEMP/packages"
+      - run: uvx twine check --strict "$RUNNER_TEMP"/packages/pypi/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: packages
+          path: ${{ runner.temp }}/packages
+          if-no-files-found: error
+
+  npm:
+    needs: packages
+    if: inputs.registry != 'pypi'
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+      - run: npm publish ./npm/*.tgz --access public --ignore-scripts
+
+  pypi:
+    needs: packages
+    if: inputs.registry != 'npm'
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: packages
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+        with:
+          packages-dir: pypi/

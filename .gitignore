@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+.env
+.env.*
+!.env.example
+typescript/dist/
+/dist/
+!typescript/package-lock.json
+__pycache__/
+python/build/
+python/dist/
+python/*.egg-info/
+*.tgz
