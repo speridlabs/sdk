@@ -121,7 +121,10 @@ if run['status'] == 'done':
 - Pass `file(path)` / `Path(path)` in a file list to upload automatically. Strings in those lists are
   completed resource IDs, not local paths. For a text-only run, supply `inputs: { prompt: 'A mountain lake' }`.
   To reuse a completed panorama, pass its output ID in the `panorama` list with the Pro preset.
-- `upload(path)` streams a file using the server's single or multipart upload plan. `uploadFolder` /
+- `upload(path)` streams a file using the server's single or multipart upload plan. The SDK infers the
+  media type of supported photos, videos and ZIP files from the extension. Pass a second argument to
+  set the media type explicitly, for example `upload('photo.jpg', 'image/jpeg')`.
+- `uploadFolder` /
   `upload_folder` groups files by directory and skips symlinks; only point it at intended inputs.
   Flatten nested group names before passing them to a model that accepts folders. `createRun` /
   `create_run` accepts an API request with completed IDs and does not upload anything.
@@ -129,6 +132,8 @@ if run['status'] == 'done':
   15 minutes and returns on `done`, `failed` or `cancelled`. A timeout stops waiting, not execution.
   Resume with the saved ID. Override the wait using `{ timeoutMs, pollIntervalMs }` or
   `timeout=…, poll_interval=…` (seconds).
+- `listRuns({ workflowKey: 'iris360' })` / `list_runs(workflow_key='iris360')` returns that model's
+  runs newest first. Combine the model filter with `status`, `q` (title), `limit` and `offset`.
 - `setVisibility` / `set_visibility` accepts `private`, `shared` or `public`. Treat `shareToken` and
   temporary URLs from `access` as secrets. `download` streams to a temporary file before replacing the
   destination. Storage requests never include your API key.

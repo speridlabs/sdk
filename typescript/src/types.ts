@@ -98,6 +98,7 @@ export type RunFilter = {
     readonly limit?: number;
     readonly offset?: number;
     readonly status?: RunStatus;
+    readonly workflowKey?: string;
     readonly q?: string;
     readonly from?: string;
     readonly to?: string;

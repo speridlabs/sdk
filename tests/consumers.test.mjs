@@ -23,7 +23,8 @@ for (const [language, command, script] of [
             writeFile(`${cwd}/redirect.jpg`, 'redirect'),
             writeFile(`${cwd}/courtyard.jpg`, 'courtyard'),
             writeFile(`${cwd}/scene/photo.jpg`, 'photo'),
-            writeFile(`${cwd}/scene/back/other.jpg`, 'other'),
+            writeFile(`${cwd}/scene/back/other.JpG`, 'other'),
+            writeFile(`${cwd}/unknown.unsupported`, 'unknown'),
             copyFile(new URL(script, import.meta.url), `${cwd}/${script}`),
         ]);
         await exec(command, [script, server.url], {

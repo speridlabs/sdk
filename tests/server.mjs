@@ -19,6 +19,16 @@ const json = (response, value) => {
     response.end(JSON.stringify(value));
 };
 
+const expectedUploadTypes = {
+    video: 'video/mp4',
+    broken: 'video/mp4',
+    redirect: 'image/jpg',
+    photo: 'image/jpeg',
+    other: 'image/jpeg',
+    courtyard: 'image/jpeg',
+    unknown: 'application/octet-stream',
+};
+
 export const serve = async (test) => {
     const attempts = [];
     const uploads = [];
@@ -35,6 +45,9 @@ export const serve = async (test) => {
         if (path === '/output') {
             downloads++;
             return response.end('binary-result');
+        }
+        if (request.method === 'PUT' && Object.hasOwn(expectedUploadTypes, path.slice(1))) {
+            assert.equal(request.headers['content-type'], expectedUploadTypes[path.slice(1)], path);
         }
         if (path === '/redirect') return response.writeHead(307, { location: '/forbidden' }).end();
         if (path === '/forbidden') leaks.push(path);
@@ -83,6 +96,8 @@ export const serve = async (test) => {
                 ]);
             case 'POST /resources/multipart': {
                 const resourceId = data.filename.split('.')[0];
+                assert.equal(data.contentType, expectedUploadTypes[resourceId], data.filename);
+                if (resourceId === 'unknown') return response.writeHead(400).end();
                 if (['video', 'broken'].includes(resourceId))
                     return json(response, {
                         resourceId,
@@ -133,6 +148,7 @@ export const serve = async (test) => {
                 return json(response, { id: 'run' });
             case 'GET /morfis':
                 assert.equal(url.searchParams.get('limit'), '2');
+                assert.equal(url.searchParams.get('workflowKey'), 'iris360');
                 return json(response, { items: [run], total: 1, limit: 2, offset: 0 });
             case 'GET /morfis/run':
                 return json(response, ++polls === 1 ? { ...run, status: 'running' } : run);

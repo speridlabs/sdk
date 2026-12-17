@@ -19,7 +19,7 @@ class Sperid:
     def list_models(self) -> list[Model]:
         return self._transport.api('listWorkflows', models)
 
-    def upload(self, path: str | Path, content_type: str = 'application/octet-stream') -> str:
+    def upload(self, path: str | Path, content_type: str | None = None) -> str:
         return upload(self._transport, Path(path), content_type)
 
     def upload_folder(self, path: str | Path) -> Groups:
@@ -53,11 +53,15 @@ class Sperid:
         limit: int | None = None,
         offset: int | None = None,
         status: RunStatus | None = None,
+        workflow_key: str | None = None,
         q: str | None = None,
         from_date: str | None = None,
         to_date: str | None = None,
     ) -> RunPage:
-        query = {'limit': limit, 'offset': offset, 'status': status, 'q': q, 'from': from_date, 'to': to_date}
+        query = {
+            'limit': limit, 'offset': offset, 'status': status, 'workflowKey': workflow_key,
+            'q': q, 'from': from_date, 'to': to_date,
+        }
         return self._transport.api('listMorfis', page, query=query)
 
     def get_run(self, run_id: str, *, token: str | None = None) -> Run:

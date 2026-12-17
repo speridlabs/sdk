@@ -30,7 +30,9 @@ assert client.upload('video.mp4') == 'video'
 with reject('protocol'):
     client.upload('broken.mp4')
 with reject('http', 307):
-    client.upload('redirect.jpg')
+    client.upload('redirect.jpg', 'image/jpg')
+with reject('http', 400):
+    client.upload('unknown.unsupported')
 assert client.upload_folder(Path('scene')) == {'scene': ['photo'], 'scene/back': ['other']}
 request: RunRequest = {'workflowKey': 'iris360', 'inputs': {'prompt': 'Courtyard'}, 'params': {'preset': 'Pro'}}
 estimate: Estimate = {'workflowKey': 'iris360', 'inputs': {'photos': ['courtyard.jpg']}}
@@ -53,7 +55,7 @@ client.run_model(model['key'], inputs={'image': [file]})
 client.run_model(model['key'], inputs={'images': {'group': [Path('courtyard.jpg'), 'other']}})
 with reject('http', 402):
     client.create_run({**request, 'title': 'denied'})
-assert client.list_runs(limit=2)['items'][0]['id'] == run_id
+assert client.list_runs(limit=2, workflow_key='iris360')['items'][0]['id'] == run_id
 other = Sperid(base_url=base_url, api_key='other-key')
 assert other.wait_run('second')['status'] == 'failed'
 with reject('http', 302):

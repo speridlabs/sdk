@@ -1,4 +1,4 @@
-// Customer contract SHA-256: 1abc217f5db74062b40d912b5b7dbf335dc9b3828b01a2b710f821ffcc472826
+// Customer contract SHA-256: 614c5d0314587a82a4eebdf88c94a9be2b18671d31579ef41b2b6235aeb76326
 export const baseUrl = 'https://api.speridlabs.com';
 
 export const operations = {
@@ -19,6 +19,24 @@ export const operations = {
     listWorkflows: ['GET', '/workflows/'],
     computeCost: ['POST', '/workflows/cost'],
 } as const;
+
+export const uploadContentTypes: Readonly<Record<string, string>> = {
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.png': 'image/png',
+    '.webp': 'image/webp',
+    '.mp4': 'video/mp4',
+    '.webm': 'video/webm',
+    '.mov': 'video/quicktime',
+    '.avi': 'video/x-msvideo',
+    '.mkv': 'video/x-matroska',
+    '.3gp': 'video/3gpp',
+    '.3g2': 'video/3gpp2',
+    '.ogv': 'video/ogg',
+    '.mpg': 'video/mpeg',
+    '.mpeg': 'video/mpeg',
+    '.zip': 'application/zip',
+};
 
 export type Iris360Inputs1 = {
     readonly photos: readonly string[];
@@ -44,6 +62,7 @@ export type Iris360Params = {
     readonly preset?: 'Pro' | 'Dev' | 'Fast';
     readonly model?: 'pro' | 'dev' | 'fast';
     readonly width?: 2048 | 3200 | 4096 | 8192;
+    readonly enhance?: boolean;
 };
 
 export type Iris360Output = 'panorama.jpg' | 'preview.jpg';

@@ -1,11 +1,12 @@
 import { createWriteStream, openAsBlob } from 'node:fs';
 import { readdir, rename, rm } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
-import { basename, join, resolve } from 'node:path';
+import { basename, extname, join, resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
 
 import { protocolError, SperidError } from './errors.js';
 import { arrayOf, object } from './responses.js';
+import { uploadContentTypes } from './generated.js';
 import type { Transport } from './transport.js';
 import type { Groups } from './types.js';
 
@@ -41,7 +42,11 @@ export const resolveInputs = async (transport: Transport, inputs: Readonly<Recor
     return Object.fromEntries(resolved);
 };
 
-export const upload = async (transport: Transport, path: string, contentType = 'application/octet-stream') => {
+export const upload = async (
+    transport: Transport,
+    path: string,
+    contentType = uploadContentTypes[extname(path).toLowerCase()] ?? 'application/octet-stream',
+) => {
     const file = await openAsBlob(path, { type: contentType });
     const body = { filename: basename(path), size: file.size, contentType };
     const plan = await transport.json('initMultipartUpload', { body }, isPlan);

@@ -8,6 +8,7 @@ from typing import BinaryIO, Literal, TypedDict, TypeGuard
 from ._responses import empty
 from ._transport import Request, Transport
 from .errors import SperidError, protocol_error
+from .generated import UPLOAD_CONTENT_TYPES
 from .types import Files, Groups, Json, ModelInputs, Part
 
 
@@ -96,7 +97,9 @@ def _put(
     return transport.send(request, lambda response: response.getheader('ETag'))
 
 
-def upload(transport: Transport, path: Path, content_type: str = 'application/octet-stream') -> str:
+def upload(transport: Transport, path: Path, content_type: str | None = None) -> str:
+    if content_type is None:
+        content_type = UPLOAD_CONTENT_TYPES.get(path.suffix.lower(), 'application/octet-stream')
     with path.open('rb') as file:
         size = path.stat().st_size
         body = {'filename': path.name, 'contentType': content_type, 'size': size}
