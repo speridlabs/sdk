@@ -8,7 +8,7 @@ export type ClientOptions = {
 };
 
 export type Visibility = 'private' | 'shared' | 'public';
-export type RunStatus = 'idle' | 'queued' | 'running' | 'done' | 'failed' | 'cancelled';
+export type RunStatus = 'idle' | 'queued' | 'running' | 'done' | 'failed' | 'cancelled' | 'blocked';
 type ParamValue = string | number | boolean;
 export type Params = Readonly<Record<string, ParamValue>>;
 export type StoredParams = Readonly<Record<string, ParamValue | null>>;

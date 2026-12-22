@@ -39,6 +39,7 @@ await reject(client.createRun({ ...request, title: 'denied' }), 'http', 402);
 assert.equal((await client.listRuns({ limit: 2, workflowKey: 'iris360' })).items[0].id, id);
 const other = new Sperid({ baseUrl, apiKey: 'other-key' });
 assert.equal((await other.waitRun('second')).status, 'failed');
+assert.equal((await client.waitRun('refused')).status, 'blocked');
 await reject(client.getRun('redirect'), 'http', 302);
 await reject(new Sperid({ baseUrl, timeoutMs: 50 }).getRun('slow'), 'timeout');
 assert.match(await client.access(output, { token: 'a+b' }), /\/output\?/);

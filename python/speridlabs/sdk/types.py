@@ -6,7 +6,7 @@ from .generated import RunRequest
 
 ModelKey = NewType('ModelKey', str)
 Visibility = Literal['private', 'shared', 'public']
-RunStatus = Literal['idle', 'queued', 'running', 'done', 'failed', 'cancelled']
+RunStatus = Literal['idle', 'queued', 'running', 'done', 'failed', 'cancelled', 'blocked']
 ParamValue = str | bool | float
 Params = dict[str, ParamValue]
 StoredParams = dict[str, ParamValue | None]

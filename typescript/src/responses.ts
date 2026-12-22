@@ -48,7 +48,7 @@ export const run = (data: unknown): data is Run =>
     text(data['workflowKey']) &&
     text(data['title']) &&
     text(data['status']) &&
-    ['idle', 'queued', 'running', 'done', 'failed', 'cancelled'].includes(data['status']) &&
+    ['idle', 'queued', 'running', 'done', 'failed', 'cancelled', 'blocked'].includes(data['status']) &&
     typeof data['progress'] === 'number' &&
     text(data['createdAt']) &&
     nullableText(data['startedAt']) &&

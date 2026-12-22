@@ -129,7 +129,8 @@ if run['status'] == 'done':
   Flatten nested group names before passing them to a model that accepts folders. `createRun` /
   `create_run` accepts an API request with completed IDs and does not upload anything.
 - `getRun` / `get_run` checks progress once. `waitRun` / `wait_run` polls every two seconds for up to
-  15 minutes and returns on `done`, `failed` or `cancelled`. A timeout stops waiting, not execution.
+  15 minutes and returns on `done`, `failed`, `cancelled` or `blocked`: a blocked run asked for
+  content we do not allow, and is not refunded. A timeout stops waiting, not execution.
   Resume with the saved ID. Override the wait using `{ timeoutMs, pollIntervalMs }` or
   `timeout=…, poll_interval=…` (seconds).
 - `listRuns({ workflowKey: 'iris360' })` / `list_runs(workflow_key='iris360')` returns that model's

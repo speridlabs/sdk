@@ -58,6 +58,7 @@ with reject('http', 402):
 assert client.list_runs(limit=2, workflow_key='iris360')['items'][0]['id'] == run_id
 other = Sperid(base_url=base_url, api_key='other-key')
 assert other.wait_run('second')['status'] == 'failed'
+assert client.wait_run('refused')['status'] == 'blocked'
 with reject('http', 302):
     client.get_run('redirect')
 with reject('timeout'):

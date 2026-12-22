@@ -78,7 +78,7 @@ class Sperid:
                 query={'token': token},
                 deadline=deadline,
             )
-            if current['status'] in ('done', 'failed', 'cancelled'):
+            if current['status'] in ('done', 'failed', 'cancelled', 'blocked'):
                 return current
             time.sleep(max(0, min(interval, deadline - time.monotonic())))
         raise timeout_error()

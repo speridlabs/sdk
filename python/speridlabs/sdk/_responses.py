@@ -45,7 +45,7 @@ def resources(data: Json) -> bool:
 def run(data: Json) -> TypeGuard[Run]:
     return (
         isinstance(data, dict)
-        and data.get('status') in ('idle', 'queued', 'running', 'done', 'failed', 'cancelled')
+        and data.get('status') in ('idle', 'queued', 'running', 'done', 'failed', 'cancelled', 'blocked')
         and all(isinstance(data.get(key), str) for key in ('workflowKey', 'title', 'createdAt'))
         and all(key in data and isinstance(data[key], str | None) for key in ('startedAt', 'finishedAt'))
         and isinstance(data.get('progress'), (int, float))

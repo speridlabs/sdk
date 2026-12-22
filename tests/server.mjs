@@ -154,6 +154,8 @@ export const serve = async (test) => {
                 return json(response, ++polls === 1 ? { ...run, status: 'running' } : run);
             case 'GET /morfis/pending':
                 return json(response, { ...run, status: 'queued' });
+            case 'GET /morfis/refused':
+                return json(response, { ...run, status: 'blocked' });
             case 'GET /morfis/slow':
                 response.writeHead(200, { 'content-type': 'application/json' });
                 response.write(' ');

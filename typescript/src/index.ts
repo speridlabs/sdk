@@ -68,7 +68,7 @@ export class Sperid {
         const call = { id, deadline, query: { token: options.token } };
         while (performance.now() < deadline) {
             const run = await this.#transport.json('getMorfi', call, responses.run);
-            if (['done', 'failed', 'cancelled'].includes(run.status)) return run;
+            if (['done', 'failed', 'cancelled', 'blocked'].includes(run.status)) return run;
             await sleep(Math.min(interval, deadline - performance.now()));
         }
         throw timeoutError();
