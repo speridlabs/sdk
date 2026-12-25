@@ -1,4 +1,4 @@
-# Customer contract SHA-256: f2689e4192cb7d64b441b20d2d4084d7096b838fdef70b7f563a40ad10bea94f
+# Customer contract SHA-256: 5484f4b76518e0e7e635f45031e9cb1ec32f5a09c54289d3a8a70b41c2578cab
 from typing import Final, Literal, NotRequired, TypedDict
 
 BASE_URL: Final = 'https://api.speridlabs.com'
@@ -84,6 +84,7 @@ Iris360Params = TypedDict('Iris360Params', {
     'model': NotRequired[Literal['pro', 'dev', 'fast']],
     'width': NotRequired[Literal[2048, 3200, 4096, 8192]],
     'enhance': NotRequired[bool],
+    'seed': NotRequired[int],
 })
 
 Iris360Output = Literal['panorama.jpg', 'preview.jpg']
@@ -98,6 +99,7 @@ Iris360Request = TypedDict('Iris360Request', {
     'inputs': Iris360Inputs,
     'params': NotRequired[Iris360Params],
     'title': NotRequired[str],
+    'externalId': NotRequired[str],
 })
 
 RunRequest = Iris360Request

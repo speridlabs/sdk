@@ -38,6 +38,7 @@ class DiscoveredRequest(TypedDict):
     inputs: dict[str, str | list[str] | Groups]
     params: NotRequired[Params]
     title: NotRequired[str]
+    externalId: NotRequired[str]
 
 
 Submission = RunRequest | DiscoveredRequest
@@ -75,9 +76,11 @@ class Run(Created):
     finishedAt: str | None
     outputResources: list[Resource]
     inputResources: NotRequired[list[Resource]]
+    externalId: NotRequired[str | None]
     visibility: NotRequired[Visibility]
     shareToken: NotRequired[str | None]
     params: NotRequired[StoredParams]
+    metrics: NotRequired[dict[str, object]]
 
 
 class RunPage(TypedDict):

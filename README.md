@@ -128,6 +128,8 @@ if run['status'] == 'done':
   `upload_folder` groups files by directory and skips symlinks; only point it at intended inputs.
   Flatten nested group names before passing them to a model that accepts folders. `createRun` /
   `create_run` accepts an API request with completed IDs and does not upload anything.
+- Set `externalId` / `external_id` (up to 128 characters) to keep your own ID on a run. It comes back with
+  the run and does not prevent duplicates.
 - `getRun` / `get_run` checks progress once. `waitRun` / `wait_run` polls every two seconds for up to
   15 minutes and returns on `done`, `failed`, `cancelled` or `blocked`: a blocked run asked for
   content we do not allow, and is not refunded. A timeout stops waiting, not execution.

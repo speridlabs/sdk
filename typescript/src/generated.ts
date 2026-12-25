@@ -1,4 +1,4 @@
-// Customer contract SHA-256: f2689e4192cb7d64b441b20d2d4084d7096b838fdef70b7f563a40ad10bea94f
+// Customer contract SHA-256: 5484f4b76518e0e7e635f45031e9cb1ec32f5a09c54289d3a8a70b41c2578cab
 export const baseUrl = 'https://api.speridlabs.com';
 
 export const operations = {
@@ -63,6 +63,7 @@ export type Iris360Params = {
     readonly model?: 'pro' | 'dev' | 'fast';
     readonly width?: 2048 | 3200 | 4096 | 8192;
     readonly enhance?: boolean;
+    readonly seed?: number;
 };
 
 export type Iris360Output = 'panorama.jpg' | 'preview.jpg';
@@ -77,6 +78,7 @@ export type Iris360Request = {
     readonly inputs: Iris360Inputs;
     readonly params?: Iris360Params;
     readonly title?: string;
+    readonly externalId?: string;
 };
 
 export type RunRequest = Iris360Request;

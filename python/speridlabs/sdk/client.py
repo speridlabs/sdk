@@ -35,6 +35,7 @@ class Sperid:
         inputs: ModelInputs,
         params: Params | None = None,
         title: str | None = None,
+        external_id: str | None = None,
     ) -> Created:
         """Upload local paths, preserve completed resource IDs and submit once without waiting."""
         request: DiscoveredRequest = {'workflowKey': ModelKey(key), 'inputs': resolve_inputs(self._transport, inputs)}
@@ -42,6 +43,8 @@ class Sperid:
             request['params'] = params
         if title is not None:
             request['title'] = title
+        if external_id is not None:
+            request['externalId'] = external_id
         return self.create_run(request)
 
     def create_run(self, request: Submission) -> Created:

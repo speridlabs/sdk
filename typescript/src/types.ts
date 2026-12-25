@@ -39,6 +39,7 @@ export type Submission =
     | {
           readonly workflowKey: ModelKey;
           readonly title?: string;
+          readonly externalId?: string;
           readonly inputs: Readonly<Record<string, string | readonly string[] | Groups>>;
           readonly params?: Params;
       };
@@ -61,6 +62,7 @@ export type ModelOptions<Key extends Submission['workflowKey']> = {
     readonly inputs: WithFiles<RequestFor<Key>['inputs']>;
     readonly params?: RequestFor<Key>['params'];
     readonly title?: string;
+    readonly externalId?: string;
 };
 
 export type Resource = {
@@ -82,9 +84,11 @@ export type Run = {
     readonly finishedAt: string | null;
     readonly inputResources?: readonly Resource[];
     readonly outputResources: readonly Resource[];
+    readonly externalId?: string | null;
     readonly visibility?: Visibility;
     readonly shareToken?: string | null;
     readonly params?: StoredParams;
+    readonly metrics?: Readonly<Record<string, unknown>>;
 };
 
 export type RunPage = {
