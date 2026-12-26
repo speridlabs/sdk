@@ -1,4 +1,4 @@
-// Customer contract SHA-256: 5484f4b76518e0e7e635f45031e9cb1ec32f5a09c54289d3a8a70b41c2578cab
+// Customer contract SHA-256: dc4fe43a4251ede20c853de08411bc12e700b4ce0e42284c004a6bab5435a47a
 export const baseUrl = 'https://api.speridlabs.com';
 
 export const operations = {

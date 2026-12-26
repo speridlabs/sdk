@@ -148,7 +148,8 @@ if run['status'] == 'done':
 Paid submissions are **never automatically retried**. If the connection drops after submitting, check
 `listRuns({ limit: 10 })` / `list_runs(limit=10)` or your Library before sending another request.
 API reads and signed PUTs retry transient failures at most twice. Each attempt defaults to 120 seconds.
-Inspect `SperidError.code` and `SperidError.status` (for example, HTTP 402 for insufficient credits).
+Inspect `SperidError.code` and `SperidError.status` (for example, HTTP 402 for insufficient credits, or 429
+after 20 runs started in a minute).
 
 ## Test the packages
 
