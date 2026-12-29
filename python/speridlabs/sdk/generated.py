@@ -1,4 +1,4 @@
-# Customer contract SHA-256: e6d7d64ec5068a4790febdbff25b1a0d0e0e4450b362f888612fc9889137303c
+# Customer contract SHA-256: 274b61ebe55c6aa7a984c12677c042aef48c5abe7b7b331b164ab167faeee2fd
 from typing import Final, Literal, NotRequired, TypedDict
 
 BASE_URL: Final = 'https://api.speridlabs.com'
@@ -102,6 +102,50 @@ Iris360Request = TypedDict('Iris360Request', {
     'externalId': NotRequired[str],
 })
 
-RunRequest = Iris360Request
+MundusInputs1 = TypedDict('MundusInputs1', {
+    'photos': list[str],
+    'panorama': NotRequired[list[str]],
+    'prompt': NotRequired[str],
+})
 
-PublicModelKey = Literal['iris360']
+MundusInputs2 = TypedDict('MundusInputs2', {
+    'photos': NotRequired[list[str]],
+    'panorama': list[str],
+    'prompt': NotRequired[str],
+})
+
+MundusInputs3 = TypedDict('MundusInputs3', {
+    'photos': NotRequired[list[str]],
+    'panorama': NotRequired[list[str]],
+    'prompt': str,
+})
+
+MundusInputs = MundusInputs1 | MundusInputs2 | MundusInputs3
+
+MundusParams = TypedDict('MundusParams', {
+    'preset': NotRequired[Literal['Fast', 'Dev', 'Pro']],
+    'model': NotRequired[Literal['fast', 'dev', 'pro']],
+    'width': NotRequired[Literal[4096, 8192]],
+})
+
+MundusOutput = Literal['model.sog', 'model.ply', 'panorama.jpg', 'preview.jpg', 'depth_preview.png']
+
+MundusOutputs = TypedDict('MundusOutputs', {
+    'model.sog': str,
+    'model.ply': str,
+    'panorama.jpg': str,
+    'preview.jpg': str,
+    'depth_preview.png': str,
+})
+
+MundusRequest = TypedDict('MundusRequest', {
+    'workflowKey': Literal['mundus'],
+    'inputs': MundusInputs,
+    'params': NotRequired[MundusParams],
+    'title': NotRequired[str],
+    'externalId': NotRequired[str],
+})
+
+RunRequest = Iris360Request | MundusRequest
+
+PublicModelKey = Literal['iris360', 'mundus']

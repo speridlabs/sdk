@@ -1,4 +1,4 @@
-// Customer contract SHA-256: e6d7d64ec5068a4790febdbff25b1a0d0e0e4450b362f888612fc9889137303c
+// Customer contract SHA-256: 274b61ebe55c6aa7a984c12677c042aef48c5abe7b7b331b164ab167faeee2fd
 export const baseUrl = 'https://api.speridlabs.com';
 
 export const operations = {
@@ -81,6 +81,50 @@ export type Iris360Request = {
     readonly externalId?: string;
 };
 
-export type RunRequest = Iris360Request;
+export type MundusInputs1 = {
+    readonly photos: readonly string[];
+    readonly panorama?: readonly string[];
+    readonly prompt?: string;
+};
 
-export type PublicModelKey = 'iris360';
+export type MundusInputs2 = {
+    readonly photos?: readonly string[];
+    readonly panorama: readonly string[];
+    readonly prompt?: string;
+};
+
+export type MundusInputs3 = {
+    readonly photos?: readonly string[];
+    readonly panorama?: readonly string[];
+    readonly prompt: string;
+};
+
+export type MundusInputs = MundusInputs1 | MundusInputs2 | MundusInputs3;
+
+export type MundusParams = {
+    readonly preset?: 'Fast' | 'Dev' | 'Pro';
+    readonly model?: 'fast' | 'dev' | 'pro';
+    readonly width?: 4096 | 8192;
+};
+
+export type MundusOutput = 'model.sog' | 'model.ply' | 'panorama.jpg' | 'preview.jpg' | 'depth_preview.png';
+
+export type MundusOutputs = {
+    readonly 'model.sog': string;
+    readonly 'model.ply': string;
+    readonly 'panorama.jpg': string;
+    readonly 'preview.jpg': string;
+    readonly 'depth_preview.png': string;
+};
+
+export type MundusRequest = {
+    readonly workflowKey: 'mundus';
+    readonly inputs: MundusInputs;
+    readonly params?: MundusParams;
+    readonly title?: string;
+    readonly externalId?: string;
+};
+
+export type RunRequest = Iris360Request | MundusRequest;
+
+export type PublicModelKey = 'iris360' | 'mundus';
