@@ -68,6 +68,7 @@ export const serve = async (test) => {
         const raw = (await body(request)).toString();
         const data = raw ? JSON.parse(raw) : undefined;
         const date = '2026-01-01T00:00:00Z';
+        const output = { id: 'file', name: 'panorama.jpg', status: 'completed', url: null, createdAt: date };
         const run = {
             id: 'run',
             title: 'Test',
@@ -77,7 +78,7 @@ export const serve = async (test) => {
             workflowKey: 'iris360',
             status: 'done',
             progress: 100,
-            outputResources: [{ id: 'file', name: 'panorama.jpg', status: 'completed', url: null, createdAt: date }],
+            outputResources: [{ ...output, size: 13 }],
         };
         const fileUrl = (path) => `${storage.url}/${path}?signature=private-signature`;
         switch (route) {
@@ -151,7 +152,11 @@ export const serve = async (test) => {
                 assert.equal(url.searchParams.get('workflowKey'), 'iris360');
                 return json(response, { items: [run], total: 1, limit: 2, offset: 0 });
             case 'GET /morfis/run':
-                return json(response, ++polls === 1 ? { ...run, status: 'running' } : run);
+                if (++polls === 1)
+                    return json(response, { ...run, status: 'running', outputResources: [{ ...output, size: null }] });
+                return json(response, run);
+            case 'GET /morfis/invalid-size':
+                return json(response, { ...run, outputResources: [{ ...output, size: true }] });
             case 'GET /morfis/pending':
                 return json(response, { ...run, status: 'queued' });
             case 'GET /morfis/refused':
@@ -169,7 +174,7 @@ export const serve = async (test) => {
             case 'GET /morfis/redirect':
                 return response.writeHead(302, { location: fileUrl('forbidden') }).end();
             case 'GET /morfis/second':
-                return json(response, { ...run, status: 'failed' });
+                return json(response, { ...run, status: 'failed', outputResources: [output] });
             case 'GET /resources/access/file':
                 assert.equal(url.searchParams.get('token'), 'a+b');
                 return response.writeHead(302, { location: fileUrl('output') }).end();

@@ -35,6 +35,7 @@ def resources(data: Json) -> bool:
     return isinstance(data, list) and all(
         isinstance(item, dict)
         and item.get('status') in ('pending', 'completed')
+        and ((size := item.get('size')) is None or (type(size) is int and size >= 0))
         and isinstance(item.get('createdAt'), str)
         and all(key in item and isinstance(item[key], str | None) for key in ('name', 'url'))
         and created(item)

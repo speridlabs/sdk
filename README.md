@@ -135,6 +135,7 @@ if run['status'] == 'done':
   content we do not allow, and is not refunded. A timeout stops waiting, not execution.
   Resume with the saved ID. Override the wait using `{ timeoutMs, pollIntervalMs }` or
   `timeout=…, poll_interval=…` (seconds).
+  Output resources include `size` in bytes when known; it can be `null` for pending or older resources.
 - `listRuns({ workflowKey: 'iris360' })` / `list_runs(workflow_key='iris360')` returns that model's
   runs newest first. Combine the model filter with `status`, `q` (title), `limit` and `offset`.
 - `setVisibility` / `set_visibility` accepts `private`, `shared` or `public`. Treat `shareToken` and

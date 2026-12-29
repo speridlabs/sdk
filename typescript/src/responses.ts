@@ -10,6 +10,8 @@ export const arrayOf =
 
 const text = (value: unknown): value is string => typeof value === 'string';
 const nullableText = (value: unknown) => value === null || text(value);
+const nullableSize = (value: unknown) =>
+    value === null || (typeof value === 'number' && Number.isSafeInteger(value) && value >= 0);
 
 export const models = arrayOf(
     (data): data is Model =>
@@ -38,6 +40,7 @@ const resources = arrayOf(
         object(data) &&
         nullableText(data['name']) &&
         nullableText(data['url']) &&
+        (!('size' in data) || nullableSize(data['size'])) &&
         text(data['createdAt']) &&
         (data['status'] === 'pending' || data['status'] === 'completed') &&
         created(data),

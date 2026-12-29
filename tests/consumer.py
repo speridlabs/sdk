@@ -49,6 +49,9 @@ with reject('timeout'):
     client.wait_run('pending', timeout=0.05)
 run = client.wait_run(run_id, poll_interval=0.005)
 assert_type(run.get('params'), dict[str, str | bool | float | None] | None)
+assert assert_type(run['outputResources'][0].get('size'), int | None) == 13
+with reject('protocol'):
+    client.get_run('invalid-size')
 file = client.output_id(run, 'panorama.jpg')
 assert file == 'file'
 client.run_model(model['key'], inputs={'image': [file]})

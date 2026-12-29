@@ -31,6 +31,8 @@ const { id } = await client.runModel('iris360', {
 });
 await reject(client.waitRun('pending', { timeoutMs: 50 }), 'timeout');
 const run = await client.waitRun(id, { pollIntervalMs: 5 });
+assert.equal(run.outputResources[0].size, 13);
+await reject(client.getRun('invalid-size'), 'protocol');
 const output = client.outputId(run, 'panorama.jpg');
 assert.equal(output, 'file');
 await client.runModel(model.key, { inputs: { image: [output] } });

@@ -63,6 +63,7 @@ class Resource(TypedDict):
     name: str | None
     url: str | None
     status: Literal['pending', 'completed']
+    size: NotRequired[int | None]
     createdAt: str
 
 

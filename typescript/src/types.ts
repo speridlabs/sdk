@@ -69,6 +69,7 @@ export type Resource = {
     readonly id: string;
     readonly name: string | null;
     readonly status: 'pending' | 'completed';
+    readonly size?: number | null;
     readonly url: string | null;
     readonly createdAt: string;
 };
