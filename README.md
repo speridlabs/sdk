@@ -120,7 +120,8 @@ if run['status'] == 'done':
   file limits and supported combinations. See the [model guides](https://speridlabs.com/models).
 - Pass `file(path)` / `Path(path)` in a file list to upload automatically. Strings in those lists are
   completed resource IDs, not local paths. For a text-only run, supply `inputs: { prompt: 'A mountain lake' }`.
-  To reuse a completed panorama, pass its output ID in the `panorama` list with the Pro preset.
+  To reuse a completed panorama, pass the ID of its `panorama.jpg` output, not `preview.jpg`, in the
+  `panorama` list with the Pro preset.
 - `upload(path)` streams a file using the server's single or multipart upload plan. The SDK infers the
   media type of supported photos, videos and ZIP files from the extension. Pass a second argument to
   set the media type explicitly, for example `upload('photo.jpg', 'image/jpeg')`.
