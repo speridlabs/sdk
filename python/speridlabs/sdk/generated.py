@@ -1,4 +1,4 @@
-# Customer contract SHA-256: 72e8a82af6a57e3584f44761380bc186d3b7d3b31dda07b0d042cec0f4415043
+# Customer contract SHA-256: d6201129d58d9f63e08011d42d49f8607b902a11a3b48ef1bcbfcd5cd13dbba5
 from typing import Final, Literal, NotRequired, TypedDict
 
 BASE_URL: Final = 'https://api.speridlabs.com'
